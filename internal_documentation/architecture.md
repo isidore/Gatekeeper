@@ -1,12 +1,24 @@
 # general pattern
 ```mermaid
-graph
-    sensor --> mapper --> guide
-    sensor_input["{}"] --> sensor --> sensor_output["{errorKey, details}"]
-    mapper_input["{json, functionMap}"] --> mapper --> mapper_output["function(details)"]
-    guide_input["{details}"] --> guide --> guide_output["errorCode, consoleOutput"]
+graph TD
+    subgraph sg[ ]
+        direction LR
+        si["{}"] --> sensor --> so["{errorKey, details}"]
+    end
+    subgraph mg[ ]
+        direction LR
+        mi["{json, functionMap}"] --> mapper --> mo["function(details)"]
+    end
+    subgraph gg[ ]
+        direction LR
+        gi["{details}"] --> guide --> go["errorCode, consoleOutput"]
+    end
+    sg --> mg --> gg
 ```
 
+# Bags
+
+Bags are hash maps. They allow you to add any information that you want and extract any information that we want as it goes along the pipeline. They're very extensible but require documentation as to what you would expect.
 # Plugin
 
 - Here is how you run the sensor
@@ -31,7 +43,7 @@ json --> sensor -->
 Mainly the inputs would be empty: `{}` or ``
 
 Parameters would be things like:
-```
+```json
 {
   "limit_results": 10,
   "include_file_paths": ["src/"],
