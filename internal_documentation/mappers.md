@@ -14,7 +14,7 @@ The mapper takes a JSON bag (containing issues) and a directory of TypeScript fi
 }
 ```
 
-Plus a path to a directory of TypeScript mapper files.
+Plus an optional path to a directory of TypeScript mapper files. Defaults to `./mappings`.
 
 ## Output
 
@@ -54,15 +54,17 @@ export default {
 ## Directory Structure
 
 ```
-mappers/
+mappings/
 ├── eslint.ts          # ESLint-specific fixers
 ├── typescript.ts      # TypeScript compiler error fixers
-└── custom/
+└── _custom/
     ├── project.ts     # Project-specific overrides
     └── legacy.ts      # Legacy error key aliases
 ```
 
-All `.ts` files are loaded recursively. Subdirectories are traversed depth-first, files within each directory are loaded in alphabetical order.
+Naming override directories with a leading underscore (e.g. `_custom/`) ensures they sort after all regular files and directories, so their definitions load last and take highest precedence.
+
+All `.ts` files are loaded recursively. Subdirectories are traversed depth-first, files within each directory are loaded in alphabetical order. Symbolic links to files and directories are followed.
 
 ## Precedence: Last In Wins
 
