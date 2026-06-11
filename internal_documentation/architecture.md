@@ -3,7 +3,7 @@
 graph TD
     subgraph sg[ ]
         direction LR
-        si["{}"] --> sensor --> so["{issues: [{errorKey, details}]}"]
+        si["{issues: []}"] --> sensor --> so["{issues: [{errorKey, details}]}"]
     end
     subgraph mg[ ]
         direction LR
