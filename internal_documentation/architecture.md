@@ -28,8 +28,23 @@ Bags are hash maps. They allow you to add any information that you want and extr
 
 
 ## API pattern
+
+### Empty
+
+This is the base case where there are no issues found.
+
+```json
+{
+  "issues": []
+}
+```
+
+### With Issues
+
 json --> sensor -->
 ```json
+{
+  "issues":
 [
   {
     "errorKey": "max-params",
@@ -38,6 +53,7 @@ json --> sensor -->
       }
   }
 ]
+}
 ```
 ### Sample Input
 Mainly the inputs would be empty: `{}` or ``
@@ -55,7 +71,8 @@ Parameters would be things like:
 ### Sample Lint Output
 
 ```json
-[
+{
+  "issues": [
   {
     "errorKey": "max-params",
     "details": 
